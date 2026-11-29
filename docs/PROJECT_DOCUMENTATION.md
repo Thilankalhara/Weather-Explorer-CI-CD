@@ -180,6 +180,8 @@ Deploy the backend and frontend separately. Configure service URLs and any requi
 
 Before the first deployment, set the repository's Pages source to **GitHub Actions** in **Settings → Pages → Build and deployment**. The current [Pages workflow](../.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It reruns the project checks, builds the frontend, and deploys `client/dist` to GitHub Pages. The frontend currently requests weather and geocoding data directly from Open-Meteo, so this static deployment does not host or require the Express API.
 
+If `Configure Pages` fails with `Get Pages site` returning 404, verify that the Pages source is saved as **GitHub Actions** and retry the workflow.
+
 ### Stage 5 — Monitor and protect the main branch
 
 - Add a health check for the deployed backend and a basic frontend availability check.
