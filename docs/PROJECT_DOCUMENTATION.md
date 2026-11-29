@@ -178,7 +178,7 @@ Add Dockerfiles after the application can build locally. Build the images in CI,
 
 Deploy the backend and frontend separately. Configure service URLs and any required credentials in the hosting providers' environment settings or GitHub Actions secrets. Use separate preview/staging and production environments where practical. Restrict production deployment permissions and require approval if that fits the release process.
 
-The current [Pages workflow](../.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It reruns the project checks, builds the frontend, and deploys `client/dist` to GitHub Pages. The frontend currently requests weather and geocoding data directly from Open-Meteo, so this static deployment does not host or require the Express API.
+Before the first deployment, set the repository's Pages source to **GitHub Actions** in **Settings → Pages → Build and deployment**. The current [Pages workflow](../.github/workflows/pages.yml) runs on pushes to `main` and manual dispatch. It reruns the project checks, builds the frontend, and deploys `client/dist` to GitHub Pages. The frontend currently requests weather and geocoding data directly from Open-Meteo, so this static deployment does not host or require the Express API.
 
 ### Stage 5 — Monitor and protect the main branch
 
