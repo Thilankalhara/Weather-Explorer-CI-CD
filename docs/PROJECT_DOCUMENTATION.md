@@ -153,20 +153,60 @@ CI/CD means different, connected practices:
 
 Implement the pipeline in small, explainable stages:
 
+### Current pipeline, step by step
+
+```text
+Pull request or push to any branch
+    └── CI: install → test → type-check → lint → build
+
+Push to main or manual dispatch
+    └── Pages: install → repeat checks → build frontend
+        → upload client/dist → deploy to GitHub Pages
+```
+
+#### CI workflow
+
+The [CI workflow](../.github/workflows/ci.yml) runs for every push and pull request:
+
+1. GitHub starts an Ubuntu runner and checks out the commit.
+2. It installs Node.js 22 and enables npm's dependency cache.
+3. `npm ci` installs the exact versions from `package-lock.json`.
+4. `npm test` runs the backend tests.
+5. `npm run typecheck` checks the client TypeScript.
+6. `npm run lint` runs ESLint.
+7. `npm run build` type-checks and builds the frontend into `client/dist`.
+
+If a step fails, the workflow fails and later steps in that job do not run. Fix the issue locally, push the change, and inspect the new run under the repository's **Actions** tab.
+
+#### GitHub Pages deployment workflow
+
+The [Pages workflow](../.github/workflows/pages.yml) starts on pushes to `main` and can also be started manually:
+
+1. The build job checks out the commit, installs Node.js 22, and runs `npm ci`.
+2. It reruns the tests, type-check, lint, and frontend build. These checks are repeated here so deployment is gated by this workflow's own successful build.
+3. `actions/configure-pages` prepares the GitHub Pages deployment.
+4. `actions/upload-pages-artifact` uploads `client/dist`.
+5. Only after the build job succeeds, the deploy job runs `actions/deploy-pages` in the `github-pages` environment.
+6. The successful run displays the published page URL.
+
+To start a deployment manually, open **Actions → Deploy to GitHub Pages → Run workflow**, select `main`, and start the run. The repository's Pages source must first be set to **GitHub Actions** in **Settings → Pages → Build and deployment**. To verify a deployment, open the newest Pages workflow run and confirm both **build** and **deploy** succeeded, then open its deployment URL.
+
+The Pages workflow publishes only the static frontend; it does not deploy the Express API. The current client requests weather and geocoding data directly from Open-Meteo.
+
 ### Stage 1 — Establish reproducible local checks
 
 Create and document install, test, lint, type-check, and build commands. Run the same commands locally and in CI. Commit lockfiles so CI installs reproducibly.
 
-### Stage 2 — Add pull-request CI
+### Stage 2 — Verify pull-request CI
 
-Create a GitHub Actions workflow triggered by pull requests and pushes. A useful first workflow should:
+The configured CI workflow is triggered by pull requests and pushes. A useful workflow should:
 
 1. Check out the repository.
 2. Set up a supported Node.js version.
 3. Install dependencies using the package manager's lockfile-based command.
-4. Run backend and frontend tests.
+4. Run the available automated tests. This project currently has backend tests; frontend tests are not configured yet.
 5. Run ESLint and TypeScript checks.
-6. Build the production frontend and backend.
+6. Build the production frontend.
 
 Keep required checks fast and deterministic. Do not put deployment credentials in source files or print secrets in logs.
 
