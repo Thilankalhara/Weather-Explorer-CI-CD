@@ -2,7 +2,21 @@
 
 Weather Explorer is a full-stack weather forecasting application. Search for locations around the world and explore current conditions, hourly forecasts, and a seven-day forecast.
 
-> **Project status:** Initial runnable version. Location search, current weather, hourly and seven-day forecasts, charts, recent searches, saved places, temperature units, theme switching, backend tests, and pull-request CI are implemented.
+> **Project status:** Location search, current weather, hourly and seven-day forecasts, charts, saved places, temperature units, theme switching, backend tests, CI, and GitHub Pages deployment are implemented.
+
+## Live site
+
+[Open Weather Explorer](https://thilankalhara.github.io/Weather-Explorer-CI-CD/)
+
+## Screenshots
+
+### Dashboard
+
+![Weather Explorer dashboard](screenshots/weather-explorer-dashboard.png)
+
+### Forecast analytics
+
+![Weather Explorer forecast charts](screenshots/weather-explorer-forecasts.png)
 
 ## Planned technology
 
@@ -10,7 +24,7 @@ Weather Explorer is a full-stack weather forecasting application. Search for loc
 - **Backend:** Node.js and Express
 - **Weather data:** Open-Meteo Geocoding and Forecast APIs
 - **Testing and quality:** Vitest, Node.js tests, and ESLint
-- **Delivery:** GitHub Actions and Docker, with a Vercel frontend and Render backend
+- **Delivery:** GitHub Actions CI and GitHub Pages frontend deployment; Docker and independent backend hosting remain future work
 
 ## Features
 
@@ -54,12 +68,12 @@ The same checks run in GitHub Actions for pushes and pull requests.
 
 ## CI/CD learning path
 
-This repository includes a first CI workflow. Continue learning the pipeline in stages:
+GitHub Actions runs checks for pushes and pull requests and deploys the frontend to GitHub Pages from `main`. Continue extending the pipeline in stages:
 
 1. Extend tests for frontend behavior and backend error cases.
 2. Keep dependency installation, tests, linting, TypeScript checks, and builds green in CI.
 3. Add Docker image builds and a container health check.
-4. Configure Vercel and Render deployments and environment settings.
+4. Configure independent backend hosting if the Express API is needed in production.
 5. Add post-deployment checks and require CI status checks in branch protection.
 
 See [Project documentation](docs/PROJECT_DOCUMENTATION.md) for architecture, API details, milestones, and CI/CD explanations.
