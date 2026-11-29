@@ -10,13 +10,17 @@ Weather Explorer is a full-stack weather forecasting application. Search for loc
 
 ## Screenshots
 
-### Dashboard
+### Current conditions
 
-![Weather Explorer dashboard](screenshots/weather-explorer-dashboard.png)
+![Weather Explorer current conditions dashboard](screenshots/dashboard.png)
 
-### Forecast analytics
+### Hourly forecast and analytics
 
-![Weather Explorer forecast charts](screenshots/weather-explorer-forecasts.png)
+![Weather Explorer hourly forecast and analytics charts](screenshots/hourly-forecast-and-analytics.png)
+
+### Seven-day forecast
+
+![Weather Explorer seven-day forecast](screenshots/seven-day-forecast.png)
 
 ## Planned technology
 
